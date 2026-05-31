@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Teste: sua dor na coluna é de fraqueza ou de falta de mobilidade?</title>
+<meta name="description" content="Teste interativo de 2 minutos. 6 perguntas que indicam se a sua dor na coluna está mais ligada a fraqueza muscular ou a falta de mobilidade. Direção, não diagnóstico." />
+<meta name="theme-color" content="#0d1117" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧍</text></svg>" />
+
+<meta property="og:title" content="Sua dor na coluna é de fraqueza ou de falta de mobilidade?" />
+<meta property="og:description" content="Teste interativo de 2 minutos. 6 perguntas e o resultado." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<!-- Meta Pixel: Pixel Performix -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '264800457918824');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=264800457918824&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
+
+<style>
+  :root{
+    --bg:#0d1117;
+    --surface:#161b22;
+    --surface-2:#1c222b;
+    --border:#30363d;
+    --border-hover:#484f58;
+    --text:#e6edf3;
+    --muted:#8b949e;
+    --muted-2:#6e7681;
+    --accent:#a855f7;
+    --accent-soft:rgba(168,85,247,.12);
+    --accent-border:rgba(168,85,247,.35);
+    --lemon:#f4d03f;
+    --success:#4ade80;
+    --success-soft:rgba(74,222,128,.10);
+    --success-border:rgba(74,222,128,.30);
+    --danger:#f43f5e;
+    --cyan:#38bdf8;
+    --cyan-soft:rgba(56,189,248,.10);
+    --cyan-border:rgba(56,189,248,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(900px 500px at 50% -10%,rgba(168,85,247,.10),transparent 60%),
+      var(--bg);
+    min-height:100vh;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+
+  main.wrap{
+    width:100%;
+    max-width:680px;
+    margin:0 auto;
+    padding:40px 22px 80px;
+  }
+
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+
+  /* ===== APP CARD ===== */
+  .app{
+    background:linear-gradient(180deg,var(--surface),#12161d);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:30px 28px 32px;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.8);
+    position:relative;
+    overflow:hidden;
+    min-height:420px;
+  }
+  .app::before{
+    content:"";
+    position:absolute;inset:0 0 auto 0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--cyan));
+    opacity:.85;
+  }
+
+  /* PROGRESS */
+  .progress-wrap{margin-bottom:26px}
+  .progress-meta{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    color:var(--muted-2);margin-bottom:9px;
+  }
+  .progress-meta .count{color:var(--accent)}
+  .bar{
+    height:6px;border-radius:999px;background:var(--surface-2);
+    border:1px solid var(--border);overflow:hidden;
+  }
+  .bar > i{
+    display:block;height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,var(--accent),var(--cyan));
+    transition:width .45s cubic-bezier(.4,0,.2,1);
+  }
+
+  /* SCREENS */
+  .screen{display:none;animation:fade .35s ease both}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* INTRO */
+  .intro-emoji{font-size:40px;line-height:1;margin-bottom:14px}
+  .intro h1{
+    font-size:clamp(25px,5.2vw,34px);font-weight:900;line-height:1.16;
+    letter-spacing:-.8px;margin-bottom:16px;
+  }
+  .intro h1 .hl{color:var(--accent)}
+  .intro p{font-size:15.5px;color:var(--muted);line-height:1.65;margin-bottom:14px}
+  .intro p b{color:var(--text);font-weight:600}
+  .intro .meta-row{
+    display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 24px;
+  }
+  .pill{
+    font-size:12.5px;font-weight:600;color:var(--muted);
+    background:var(--surface-2);border:1px solid var(--border);
+    padding:6px 12px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+
+  /* QUESTION */
+  .q-kicker{
+    font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--accent);margin-bottom:10px;
+  }
+  .q-title{
+    font-size:clamp(20px,4vw,25px);font-weight:800;line-height:1.25;
+    letter-spacing:-.4px;margin-bottom:22px;
+  }
+  .options{display:flex;flex-direction:column;gap:12px}
+  .opt{
+    text-align:left;width:100%;cursor:pointer;
+    background:var(--surface-2);
+    border:1.5px solid var(--border);
+    border-radius:13px;
+    padding:16px 18px;
+    font-family:inherit;font-size:15.5px;color:var(--text);line-height:1.45;
+    display:flex;align-items:center;gap:14px;
+    transition:border-color .15s,background .15s,transform .08s;
+  }
+  .opt:hover{border-color:var(--accent-border);background:#20262f}
+  .opt:active{transform:scale(.99)}
+  .opt.picked{border-color:var(--accent);background:var(--accent-soft)}
+  .opt .tick{
+    flex-shrink:0;width:24px;height:24px;border-radius:50%;
+    border:2px solid var(--border-hover);
+    display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:900;color:transparent;
+    transition:all .15s;
+  }
+  .opt.picked .tick{
+    border-color:var(--accent);background:var(--accent);color:#fff;
+  }
+
+  /* NAV */
+  .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+  .back-btn{
+    background:none;border:none;color:var(--muted-2);font-family:inherit;
+    font-size:14px;font-weight:600;cursor:pointer;padding:8px 4px;
+    transition:color .15s;
+  }
+  .back-btn:hover{color:var(--text)}
+  .back-btn[disabled]{opacity:0;pointer-events:none}
+
+  /* BUTTON */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    background:linear-gradient(135deg,var(--accent) 0%,#c026d3 100%);
+    color:#fff;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.2px;
+    padding:16px 26px;border:none;border-radius:999px;cursor:pointer;
+    box-shadow:0 10px 30px rgba(168,85,247,.32);
+    transition:transform .15s,box-shadow .15s;width:100%;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(168,85,247,.46)}
+  .btn .arrow{font-size:18px}
+
+  /* RESULT */
+  .result h2{
+    font-size:clamp(24px,5vw,32px);font-weight:900;line-height:1.18;
+    letter-spacing:-.6px;margin-bottom:6px;
+  }
+  .result .verdict-tag{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:1.2px;
+    text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:16px;
+  }
+  .tag-f{color:var(--lemon);background:rgba(244,208,63,.1);border:1px solid rgba(244,208,63,.3)}
+  .tag-m{color:var(--cyan);background:var(--cyan-soft);border:1px solid var(--cyan-border)}
+  .tag-x{color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border)}
+
+  .result p{font-size:15.5px;color:var(--muted);line-height:1.68;margin-bottom:14px}
+  .result p b{color:var(--text);font-weight:600}
+
+  /* METER */
+  .meter{margin:22px 0 26px}
+  .meter-row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:8px}
+  .meter-row .lf{color:var(--lemon)}
+  .meter-row .lm{color:var(--cyan)}
+  .meter-bar{
+    height:14px;border-radius:999px;overflow:hidden;display:flex;
+    border:1px solid var(--border);background:var(--surface-2);
+  }
+  .meter-bar .seg-f{background:linear-gradient(90deg,#f4d03f,#eab308);transition:width .8s cubic-bezier(.4,0,.2,1)}
+  .meter-bar .seg-m{background:linear-gradient(90deg,#38bdf8,#0ea5e9);transition:width .8s cubic-bezier(.4,0,.2,1)}
+
+  .result-box{
+    background:var(--surface-2);border:1px solid var(--border);
+    border-radius:12px;padding:18px 20px;margin:18px 0;
+  }
+  .result-box .label{
+    font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--muted-2);margin-bottom:10px;
+  }
+  .result-box ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .result-box ul li{
+    font-size:14.5px;color:var(--text);padding-left:24px;position:relative;line-height:1.5;
+  }
+  .result-box ul li::before{
+    content:"→";position:absolute;left:0;top:0;color:var(--accent);font-weight:800;
+  }
+
+  .restart{
+    display:inline-flex;align-items:center;gap:8px;
+    background:none;border:1px solid var(--border);color:var(--muted);
+    font-family:inherit;font-size:13.5px;font-weight:600;cursor:pointer;
+    padding:9px 16px;border-radius:999px;margin-top:6px;transition:all .15s;
+  }
+  .restart:hover{border-color:var(--border-hover);color:var(--text)}
+
+  /* ===== BELOW THE APP ===== */
+  .reveal{margin-top:56px;padding-top:40px;border-top:1px solid var(--border)}
+  .reveal h2{font-size:22px;font-weight:800;margin-bottom:14px}
+  .reveal p{font-size:15.5px;color:var(--muted);line-height:1.7;margin-bottom:14px}
+  .reveal p:last-of-type{margin-bottom:0}
+  .reveal b{color:var(--text);font-weight:600}
+  .reveal a.ig{color:var(--accent);border-bottom:1px solid rgba(168,85,247,.4)}
+  .reveal a.ig:hover{border-bottom-color:var(--accent)}
+
+  .offer{
+    margin-top:40px;
+    background:linear-gradient(135deg,rgba(168,85,247,.12),rgba(168,85,247,.04));
+    border:1.5px solid var(--accent-border);
+    border-radius:16px;padding:32px 28px;
+  }
+  .offer .offer-eyebrow{
+    display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1.4px;
+    text-transform:uppercase;color:var(--lemon);margin-bottom:12px;
+  }
+  .offer h2{
+    font-size:clamp(22px,3.5vw,28px);font-weight:900;line-height:1.2;
+    letter-spacing:-.5px;margin-bottom:18px;
+  }
+  .offer ul.benefits{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+  .offer ul.benefits li{font-size:14.5px;color:var(--muted);padding-left:26px;position:relative;line-height:1.5}
+  .offer ul.benefits li::before{content:"✓";position:absolute;left:0;top:0;color:var(--success);font-weight:800}
+  .offer ul.benefits li b{color:var(--text);font-weight:600}
+
+  .cta{
+    display:inline-flex;align-items:center;gap:10px;
+    background:linear-gradient(135deg,var(--accent) 0%,#c026d3 100%);
+    color:#fff;font-size:16px;font-weight:800;letter-spacing:.2px;
+    padding:16px 28px;border-radius:999px;
+    box-shadow:0 8px 28px rgba(168,85,247,.30);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(168,85,247,.45)}
+  .cta .arrow{font-size:18px;line-height:1}
+  .cta-sub{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6}
+
+  .ps{
+    margin-top:36px;background:var(--surface);
+    border-left:3px solid var(--accent);border-radius:6px;
+    padding:20px 22px;font-size:14.5px;color:var(--muted);line-height:1.7;
+  }
+  .ps .ps-label{
+    color:var(--accent);font-weight:900;letter-spacing:.4px;text-transform:uppercase;
+    font-size:11.5px;margin-right:6px;
+  }
+  .ps b{color:var(--text);font-weight:600}
+  .ps a{color:var(--accent);font-weight:600;border-bottom:1px solid rgba(168,85,247,.4)}
+  .ps a:hover{border-bottom-color:var(--accent)}
+
+  .disclaimer{
+    margin-top:26px;font-size:13px;color:var(--muted-2);
+    background:var(--surface);border-left:3px solid var(--border-hover);
+    padding:12px 16px;border-radius:4px;line-height:1.55;
+  }
+
+  footer{
+    margin-top:48px;padding-top:24px;border-top:1px solid var(--border);
+    font-size:13px;color:var(--muted-2);text-align:center;line-height:1.7;
+  }
+  footer a{color:var(--muted)}
+  footer a:hover{color:var(--accent)}
+
+  @media (max-width:560px){
+    main.wrap{padding:30px 16px 64px}
+    .app{padding:26px 20px 28px}
+    .offer{padding:26px 22px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01s!important;animation-duration:.01s!important}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+
+    <span class="eyebrow">Teste para coluna</span>
+
+    <!-- ===== QUIZ APP ===== -->
+    <div class="app" id="app">
+
+      <div class="progress-wrap" id="progressWrap" style="display:none">
+        <div class="progress-meta">
+          <span>Progresso</span>
+          <span class="count"><span id="curN">1</span> / 6</span>
+        </div>
+        <div class="bar"><i id="barFill"></i></div>
+      </div>
+
+      <!-- INTRO -->
+      <div class="screen active intro" id="screen-intro">
+        <div class="intro-emoji">🧍</div>
+        <h1>Sua dor na coluna é de <span class="hl">fraqueza</span> ou de <span class="hl">falta de mobilidade</span>?</h1>
+        <p>Já te disseram que é "desgaste" e que você vai ter que conviver com isso? Dor que <b>vai e volta</b> quase sempre tem uma causa mecânica por trás, e ela costuma cair em um de dois lados: músculo que não sustenta, ou corpo que perdeu amplitude.</p>
+        <p>Responde 6 perguntas honestamente. No fim, te mostro pra qual lado a sua dor está pesando.</p>
+        <div class="meta-row">
+          <span class="pill"><span class="dot"></span>6 perguntas</span>
+          <span class="pill"><span class="dot"></span>2 minutos</span>
+          <span class="pill"><span class="dot"></span>Resultado na hora</span>
+        </div>
+        <button class="btn" id="startBtn">Começar o teste <span class="arrow">→</span></button>
+      </div>
+
+      <!-- QUESTION SCREEN (single, re-rendered) -->
+      <div class="screen" id="screen-q">
+        <div class="q-kicker" id="qKicker">Pergunta 1</div>
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="options" id="qOptions"></div>
+        <div class="q-nav">
+          <button class="back-btn" id="backBtn">← Voltar</button>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="screen result" id="screen-result">
+        <span class="verdict-tag" id="verdictTag"></span>
+        <h2 id="verdictTitle"></h2>
+
+        <div class="meter">
+          <div class="meter-row">
+            <span class="lf">Fraqueza <span id="pctF">0%</span></span>
+            <span class="lm"><span id="pctM">0%</span> Mobilidade</span>
+          </div>
+          <div class="meter-bar">
+            <div class="seg-f" id="segF" style="width:50%"></div>
+            <div class="seg-m" id="segM" style="width:50%"></div>
+          </div>
+        </div>
+
+        <p id="verdictBody"></p>
+
+        <div class="result-box">
+          <div class="label" id="boxLabel">O que costuma destravar isso</div>
+          <ul id="verdictList"></ul>
+        </div>
+
+        <p style="font-size:13.5px;color:var(--muted-2)">Isto é uma <b>direção</b>, não um diagnóstico. Cada coluna tem a sua história, e o plano certo só sai de uma avaliação individual.</p>
+
+        <button class="restart" id="restartBtn">↺ Refazer o teste</button>
+      </div>
+
+    </div>
+    <!-- ===== /QUIZ APP ===== -->
+
+    <!-- REVELAÇÃO -->
+    <section class="reveal">
+      <h2>Quem montou este teste?</h2>
+      <p>Sou <b>Lucas Lima</b>, personal trainer baseado em Portugal. Boa parte de quem chega até mim chega por causa de dor que ninguém explicou direito: uma dor que melhora, volta, e vira "vou ter que aprender a viver assim".</p>
+      <p>Na maioria das vezes não é desgaste irreversível. É uma coluna que precisa de <b>força onde falta força</b> e de <b>movimento onde travou</b>. Este teste é a versão rápida da primeira pergunta que eu faço a todo mundo.</p>
+      <p>Pra ver o resto do que faço: <a class="ig" href="https://instagram.com/personaltrainerlucaslima" target="_blank" rel="noopener">@personaltrainerlucaslima</a>.</p>
+    </section>
+
+    <!-- OFFER: CONSULTORIA -->
+    <section class="offer">
+      <span class="offer-eyebrow">Próximo passo</span>
+      <h2>Quer parar de adivinhar e tratar a causa certa?</h2>
+      <ul class="benefits">
+        <li><b>Avaliação individual</b> da sua coluna, da sua rotina e do que já tentou, pra saber exatamente onde falta força e onde falta mobilidade.</li>
+        <li><b>Plano montado pra você</b>, semana a semana, com a dose certa de fortalecimento e de movimento, sem exercício aleatório de internet.</li>
+        <li><b>Acompanhamento de verdade:</b> ajuste de carga, correção de execução por vídeo e alguém do teu lado até a dor sair do controle da tua vida.</li>
+        <li>Feito por mim, do começo ao fim. <b>Não é app, não é PDF genérico.</b></li>
+      </ul>
+      <a class="cta" id="consultCta" href="https://ptlucaslima.pt/#consultoria" target="_blank" rel="noopener">
+        <span>Quero falar sobre a Consultoria</span>
+        <span class="arrow">→</span>
+      </a>
+      <p class="cta-sub">Sem compromisso de fechar. Primeiro a gente entende o teu caso.</p>
+    </section>
+
+    <!-- PS -->
+    <div class="ps">
+      <span class="ps-label">PS</span>
+      Se o teu resultado deu <b>empate (misto)</b>, presta atenção: é o cenário mais comum e o mais confundido com "desgaste", porque dois problemas pequenos juntos parecem um problema grande e sem solução. Quase sempre tem solução, só precisa de ordem certa.
+    </div>
+
+    <div class="disclaimer">
+      Este teste é educativo e não substitui avaliação médica ou fisioterapêutica. Dor aguda, dor que irradia pra perna, formigamento, perda de força ou dor que piora progressivamente precisam de avaliação presencial. Em caso de dúvida, procure um profissional de saúde.
+    </div>
+
+    <footer>
+      © Lucas Lima · <a href="https://ptlucaslima.pt" target="_blank" rel="noopener">ptlucaslima.pt</a> · <a href="https://instagram.com/personaltrainerlucaslima" target="_blank" rel="noopener">@personaltrainerlucaslima</a>
+    </footer>
+
+  </main>
+
+<script>
+(function(){
+  // f = fraqueza, m = mobilidade
+  var QUESTIONS = [
+    {
+      q:"Quando a sua dor aparece com mais força?",
+      opts:[
+        {t:"Depois de ficar muito tempo sentado ou em pé na mesma posição", s:"f"},
+        {t:"Logo ao acordar, sinto a coluna travada", s:"m"},
+        {t:"No fim do dia, depois de carregar peso ou me esforçar", s:"f"}
+      ]
+    },
+    {
+      q:"O que costuma ALIVIAR a sua dor?",
+      opts:[
+        {t:"Deitar e descansar, tirar o peso das costas", s:"f"},
+        {t:"Me mexer, alongar, andar um pouco até soltar", s:"m"}
+      ]
+    },
+    {
+      q:"Como costuma ser a sua manhã?",
+      opts:[
+        {t:"Acordo travado e demoro pra destravar o corpo", s:"m"},
+        {t:"Acordo bem, a dor vai chegando com o uso ao longo do dia", s:"f"}
+      ]
+    },
+    {
+      q:"Quando você se abaixa pra pegar algo no chão ou amarrar o sapato?",
+      opts:[
+        {t:"Sinto puxão e rigidez, como se faltasse amplitude", s:"m"},
+        {t:"Até consigo, mas a lombar fica insegura, sem firmeza", s:"f"}
+      ]
+    },
+    {
+      q:"Ficar muito tempo em pé (fila, cozinhando, num evento)?",
+      opts:[
+        {t:"A coluna cansa rápido, preciso me apoiar ou sentar", s:"f"},
+        {t:"Incomoda mais por estar travado do que por cansaço", s:"m"}
+      ]
+    },
+    {
+      q:"Quando você gira o tronco pra olhar pra trás?",
+      opts:[
+        {t:"Sinto travamento ou um limite no movimento", s:"m"},
+        {t:"Giro normal, a minha dor é mais de cansaço ou peso", s:"f"}
+      ]
+    }
+  ];
+
+  var RESULTS = {
+    f:{
+      tag:"Mais ligada a FRAQUEZA", tagClass:"tag-f",
+      title:"Sua dor pesa mais pro lado da fraqueza",
+      body:"Pelas suas respostas, a sua coluna está sustentando o peso do dia sem força suficiente pra isso. Os músculos que deviam segurar a postura (core, lombar, glúteos) cansam antes da hora, e a dor aparece com tempo parado ou com carga. <b>Ficar mais parado alivia na hora, mas piora a médio prazo</b>, porque o músculo enfraquece ainda mais.",
+      label:"O que costuma destravar isso",
+      list:[
+        "Fortalecer progressivamente core e lombar, com dose certa, sem estourar.",
+        "Construir resistência pra aguentar ficar em pé e sentado sem dor.",
+        "Menos repouso, mais movimento com carga controlada e bem orientado."
+      ]
+    },
+    m:{
+      tag:"Mais ligada a MOBILIDADE", tagClass:"tag-m",
+      title:"Sua dor pesa mais pro lado da mobilidade",
+      body:"Pelas suas respostas, o problema está mais na amplitude: tecidos encurtados e articulações travadas que não se movem como deveriam. Por isso você acorda travado e melhora quando se mexe. <b>O alívio vem de devolver movimento de forma inteligente</b>, e não de forçar alongamento aleatório, que muitas vezes irrita ainda mais.",
+      label:"O que costuma destravar isso",
+      list:[
+        "Devolver mobilidade ao quadril e à coluna na ordem certa.",
+        "Trabalhar amplitude com controle, não alongamento agressivo.",
+        "Movimento frequente ao longo do dia, em vez de longos períodos parado."
+      ]
+    },
+    x:{
+      tag:"Resultado misto", tagClass:"tag-x",
+      title:"O seu caso é misto: fraqueza e mobilidade juntas",
+      body:"As suas respostas ficaram empatadas, e isto é mais comum do que parece. Falta de força e falta de mobilidade costumam andar de mãos dadas: a coluna trava em algumas direções e fica fraca em outras. <b>É exatamente esse combo que costuma ser rotulado de \"desgaste\"</b>, porque dois problemas pequenos juntos parecem um só, grande e sem saída. Quase sempre tem saída, mas a ordem do trabalho importa.",
+      label:"O que costuma destravar isso",
+      list:[
+        "Primeiro devolver mobilidade onde travou, depois construir força em cima.",
+        "Sequência certa: na ordem errada, um problema atrapalha o outro.",
+        "Avaliação individual pra saber por onde começar no seu caso."
+      ]
+    }
+  };
+
+  var idx = 0;
+  var answers = [];
+
+  var elProgWrap = document.getElementById('progressWrap');
+  var elBar = document.getElementById('barFill');
+  var elCurN = document.getElementById('curN');
+  var sIntro = document.getElementById('screen-intro');
+  var sQ = document.getElementById('screen-q');
+  var sResult = document.getElementById('screen-result');
+  var qKicker = document.getElementById('qKicker');
+  var qTitle = document.getElementById('qTitle');
+  var qOptions = document.getElementById('qOptions');
+  var backBtn = document.getElementById('backBtn');
+
+  function show(el){
+    [sIntro,sQ,sResult].forEach(function(s){s.classList.remove('active')});
+    el.classList.add('active');
+  }
+
+  function updateProgress(){
+    var pct = (idx/QUESTIONS.length)*100;
+    elBar.style.width = pct + '%';
+    elCurN.textContent = Math.min(idx+1, QUESTIONS.length);
+  }
+
+  function renderQuestion(){
+    var Q = QUESTIONS[idx];
+    qKicker.textContent = 'Pergunta ' + (idx+1);
+    qTitle.textContent = Q.q;
+    qOptions.innerHTML = '';
+    Q.opts.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.className = 'opt' + (answers[idx]===i ? ' picked' : '');
+      b.innerHTML = '<span class="tick">✓</span><span>' + o.t + '</span>';
+      b.addEventListener('click', function(){ pick(i); });
+      qOptions.appendChild(b);
+    });
+    backBtn.disabled = (idx===0);
+    updateProgress();
+  }
+
+  function pick(i){
+    answers[idx] = i;
+    // visual feedback then advance
+    var btns = qOptions.querySelectorAll('.opt');
+    btns.forEach(function(b){b.classList.remove('picked')});
+    if(btns[i]) btns[i].classList.add('picked');
+    setTimeout(function(){
+      if(idx < QUESTIONS.length-1){
+        idx++;
+        renderQuestion();
+      } else {
+        finish();
+      }
+    }, 230);
+  }
+
+  function finish(){
+    var f=0, m=0;
+    answers.forEach(function(ans, qi){
+      var s = QUESTIONS[qi].opts[ans].s;
+      if(s==='f') f++; else m++;
+    });
+    var total = f+m;
+    var pf = Math.round((f/total)*100);
+    var pm = 100 - pf;
+
+    var key;
+    if(f>m) key='f'; else if(m>f) key='m'; else key='x';
+    var R = RESULTS[key];
+
+    document.getElementById('verdictTag').textContent = R.tag;
+    document.getElementById('verdictTag').className = 'verdict-tag ' + R.tagClass;
+    document.getElementById('verdictTitle').textContent = R.title;
+    document.getElementById('verdictBody').innerHTML = R.body;
+    document.getElementById('boxLabel').textContent = R.label;
+    var ul = document.getElementById('verdictList');
+    ul.innerHTML = '';
+    R.list.forEach(function(it){
+      var li = document.createElement('li');
+      li.textContent = it;
+      ul.appendChild(li);
+    });
+    document.getElementById('pctF').textContent = pf + '%';
+    document.getElementById('pctM').textContent = pm + '%';
+
+    elBar.style.width = '100%';
+    elCurN.textContent = QUESTIONS.length;
+
+    show(sResult);
+    // animate meter from 50/50 -> result (setTimeout is more reliable than rAF when the tab is backgrounded)
+    document.getElementById('segF').style.width = '50%';
+    document.getElementById('segM').style.width = '50%';
+    setTimeout(function(){
+      document.getElementById('segF').style.width = pf + '%';
+      document.getElementById('segM').style.width = pm + '%';
+    }, 60);
+
+    if(window.fbq){ fbq('trackCustom','TesteColunaConcluido',{resultado:key}); }
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    idx=0; answers=[];
+    elProgWrap.style.display='block';
+    renderQuestion();
+    show(sQ);
+  });
+
+  backBtn.addEventListener('click', function(){
+    if(idx>0){ idx--; renderQuestion(); }
+  });
+
+  document.getElementById('restartBtn').addEventListener('click', function(){
+    idx=0; answers=[];
+    elBar.style.width='0%';
+    renderQuestion();
+    show(sQ);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  document.getElementById('consultCta').addEventListener('click', function(){
+    if(window.fbq){ fbq('track','Lead',{content_name:'Consultoria - Teste Coluna'}); }
+  });
+})();
+</script>
+</body>
+</html>
